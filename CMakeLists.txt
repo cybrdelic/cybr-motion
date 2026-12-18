@@ -71,3 +71,18 @@ if(CYBR_MOTION_BUILD_TESTS)
     target_link_libraries(cybr_motion_tests PRIVATE cybr::motion)
     add_test(NAME cybr_motion_unit_and_ipc COMMAND cybr_motion_tests)
 endif()
+
+option(CYBR_MOTION_BUILD_EXAMPLES "Build standalone C++20 module examples for cybr_motion" OFF)
+if(CYBR_MOTION_BUILD_EXAMPLES)
+    enable_testing()
+    foreach(_ex_name
+        ex01_retargeter
+        ex02_session_locomotion
+        ex03_traversal_and_flip_arc
+        ex04_ipc_client
+    )
+        add_executable(cybr_motion_${_ex_name} examples/${_ex_name}.cpp)
+        target_link_libraries(cybr_motion_${_ex_name} PRIVATE cybr::motion)
+        add_test(NAME cybr_motion_${_ex_name} COMMAND cybr_motion_${_ex_name})
+    endforeach()
+endif()

@@ -67,7 +67,24 @@ ctest --test-dir build -C Debug --output-on-failure
 python tests\test_motion_physics.py
 ```
 
-### 3. Embed into Any C++20 Engine (CMake — Zero Python Required!)
+### 3. Build & Run Standalone C++20 Module Examples (`examples/`)
+| # | Target / Source | Module Exercised | Verification |
+|---:|---|---|---|
+| 01 | `cybr_motion_ex01_retargeter` (`examples/ex01_retargeter.cpp`) | `HumanoidRetargeter` | 22-joint skeleton bind, `< 0.1 mm` 2-bone Foot-Lock IK & `0.01` cm-scale Armature |
+| 02 | `cybr_motion_ex02_session_locomotion` (`examples/ex02_session_locomotion.cpp`) | `MotionSession` (`NativeCpp`) | Zero-Python MuJoCo 3.3.7 walk, full-gravity GRF & 19-body projectile KO |
+| 03 | `cybr_motion_ex03_traversal_and_flip_arc` (`examples/ex03_traversal_and_flip_arc.cpp`) | `flip_arc` + `MotionSession` | Exact ballistic flip arc (`< 1e-10`) + multi-foot stair stance & Carbine ADS |
+| 04 | `cybr_motion_ex04_ipc_client` (`examples/ex04_ipc_client.cpp`) | `MotionWorkerClient` | 852-byte Shm ABI, axis round-trips & live Win32 IPC Python worker step |
+
+```powershell
+cmake -S . -B build-examples -G Ninja -DCMAKE_BUILD_TYPE=Release -DCYBR_MOTION_BUILD_EXAMPLES=ON
+cmake --build build-examples --parallel
+ctest --test-dir build-examples --output-on-failure
+
+# Optional (Windows): install branded Desktop shortcuts under Desktop\CYBR Examples\02 Cybr-Motion\
+pwsh -File examples/install_desktop_shortcuts.ps1
+```
+
+### 4. Embed into Any C++20 Engine (CMake — Zero Python Required!)
 ```cmake
 add_subdirectory(path/to/cybr-motion cybr_motion)
 target_link_libraries(my_engine PRIVATE cybr::motion)
